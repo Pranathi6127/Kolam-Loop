@@ -1,55 +1,102 @@
-# Kolam-Loop
-A Pongal puzzle game: place stones to join every line of a kolam into one unbroken loop before sunrise. Built with vanilla JavaScript and SVG.
+# Kolam Loop
+
 A Pongal puzzle game: join every line of a kolam into one unbroken loop before sunrise.
 
-**Play:** file:///C:/Users/klpra/Downloads/Kolam%20Loop_%20a%20Pongal%20puzzle.html
+**Play:** https://pranathi6127.github.io/kolam-loop/
 
-## Objective
-Turn a traditional art into a calm, logical puzzle that anyone can learn in one tap.
+![A level at the start, with separate coloured loops](docs/start.png)
 
-## Festival and concept
-Pongal is the harvest festival of Tamil Nadu, celebrated in mid-January. Homes are decorated with *kolam*, patterns drawn in rice flour around a grid of dots. Each of the 10 levels is one kolam, and the sky moves from night to dawn as you progress towards Surya Pongal.
+## Contents
+[Overview](#overview-and-objectives) · [Theme](#festival-theme-and-concept) · [Gameplay](#features-and-gameplay) · [Technology](#technology-stack-and-tools) · [Architecture](#architecture-and-project-structure) · [Setup](#installation-and-running) · [Screenshots](#screenshots) · [Credits](#credits-and-references) · [License](#license)
 
-## Gameplay
-- Tap a ring between dots to place a stone; the line bounces off it.
-- Tap again to turn the stone, and a third time to remove it.
-- Loops are colour coded. Win when the whole kolam is one white loop.
-- **Mirrored levels:** stones are placed symmetrically.
-- **Wet floor:** blue patches cannot hold stones.
-- **Flowers:** 3 for the fewest stones, 2 for up to two extra, otherwise 1.
-- Undo, clear, level select, sound, keyboard play and saved progress.
+## Overview and objectives
+Kolam Loop is a browser puzzle game for desktop and mobile. Its objectives are to:
+- turn a traditional art form into an original puzzle mechanic;
+- be learnable in one tap, with difficulty growing over 10 levels;
+- stay small, readable and free of runtime dependencies.
 
-## Technology
-HTML, CSS, JavaScript (ES modules), SVG, Web Audio API. Node.js for level generation. No runtime dependencies or build step.
+## Festival theme and concept
+Pongal is the harvest festival of Tamil Nadu, celebrated in mid-January. Households draw *kolam*, patterns in rice flour around a grid of dots, at their doorsteps. In this game each level is one kolam. The background warms from night to dawn across the levels, ending with "Surya Pongal", named for the day dedicated to the Sun.
 
-## Architecture
-| Path | Responsibility |
+## Features and gameplay
+**Goal:** make the whole kolam a single white loop.
+
+| Action | Result |
 |---|---|
-| `index.html` | Page structure |
-| `src/kolam.js` | Pure puzzle logic (line tracing, symmetry) |
-| `src/main.js` | Rendering, input, sound, progress |
-| `src/levels.js` | Generated level data |
-| `src/style.css` | Visual design |
-| `tools/build-levels.js` | Level definitions and brute-force solver |
+| Tap a ring | Place an upright stone; lines bounce off it |
+| Tap again | Turn the stone flat |
+| Tap a third time | Remove the stone |
+| Undo / Clear | Step back / restart the level |
 
-The line is modelled as a *mirror curve*: it travels diagonally between dots and reflects off borders and stones. The solver checks that every level is solvable and computes the minimum stone count.
+- **Coloured loops** show which lines are still separate.
+- **Mirrored levels** place every stone symmetrically.
+- **Wet floor** (blue) cannot hold a stone.
+- **Flowers:** 3 for matching the minimum stone count, 2 for up to two extra, 1 otherwise.
+- Level select, sound effects, keyboard controls (Tab, Enter, Space) and saved progress.
 
-## Setup
-```bash
-git clone https://github.com/<your-username>/kolam-loop.git
-cd kolam-loop
-npm start          # serves the game locally
-npm run levels     # rebuilds level data after editing
+| # | Level | Grid | Twist | Fewest stones |
+|---|---|---|---|---|
+| 1 | First light | 2×2 | | 1 |
+| 2 | Doorstep | 3×3 | | 2 |
+| 3 | Long mat | 2×4 | | 1 |
+| 4 | Courtyard | 4×4 | | 3 |
+| 5 | Twin lamps | 3×3 | Mirror | 2 |
+| 6 | Sugarcane | 4×4 | Mirror | 3 |
+| 7 | Spilled water | 3×3 | Wet | 2 |
+| 8 | After the rain | 4×4 | Wet | 3 |
+| 9 | Festival street | 4×6 | Mirror, wet | 1 |
+| 10 | Surya Pongal | 6×6 | Mirror, wet | 5 |
+
+## Technology stack and tools
+| Use | Technology |
+|---|---|
+| Game | HTML5, CSS3, JavaScript (ES modules) |
+| Graphics | SVG generated at runtime |
+| Sound | Web Audio API |
+| Progress | `localStorage` |
+| Level tooling | Node.js 18+ |
+| Hosting | GitHub Pages |
+| Assistance | Claude (AI) for code and documentation |
+
+## Architecture and project structure
 ```
-Opening `index.html` directly will not work, because ES modules need a server.
+kolam-loop/
+├── index.html            page structure
+├── src/
+│   ├── kolam.js          puzzle logic, no DOM access
+│   ├── main.js           rendering, input, sound, progress
+│   ├── levels.js         generated level data
+│   └── style.css         visual design
+├── tools/build-levels.js level definitions and solver
+├── docs/                 screenshots and design notes
+├── package.json
+└── LICENSE
+```
+Data flows one way: **input → stone map → `traceLoops()` → SVG render → win check.** See [docs/DESIGN.md](docs/DESIGN.md) for the algorithm.
+
+## Installation and running
+You need Git, plus Node.js 18+ for the local server.
+```bash
+git clone https://github.com/pranathi6127/kolam-loop.git
+cd kolam-loop
+npm start          # open the address it prints
+```
+`npm start` downloads the `serve` tool on first use. Opening `index.html` directly will not work, because ES modules need a server.
+
+To change levels, edit `tools/build-levels.js`, then run `npm run levels`. The build fails if a level has no solution.
+
+**Deployment:** in GitHub, Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
 
 ## Screenshots
-<!-- Add docs/start.png and docs/solved.png, then link them here -->
+| Start | Solved | Mirrored with wet floor |
+|---|---|---|
+| ![Start](docs/start.png) | ![Solved](docs/solved.png) | ![Mirrored level](docs/mirror.png) |
 
-## Credits
-- Fonts: Kavivanar and Mukta Malar (Google Fonts, SIL OFL).
-- Kolam and mirror curves are traditional and mathematical ideas; the code and levels were written for this project.
-- Developed with the help of an AI assistant (Claude).
+## Credits and references
+- Fonts: [Kavivanar](https://fonts.google.com/specimen/Kavivanar) and [Mukta Malar](https://fonts.google.com/specimen/Mukta+Malar), Google Fonts (SIL OFL).
+- Background: [Kolam](https://en.wikipedia.org/wiki/Kolam), [Pongal](https://en.wikipedia.org/wiki/Pongal_(festival)) and [mirror curves](https://en.wikipedia.org/wiki/Mirror_curve).
+- No external images or audio files; graphics and sounds are generated in code.
 
 ## License
-MIT
+Released under the [MIT License](LICENSE).
+
