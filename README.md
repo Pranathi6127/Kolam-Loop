@@ -2,7 +2,7 @@
 A Pongal puzzle game: place stones to join every line of a kolam into one unbroken loop before sunrise. Built with vanilla JavaScript and SVG.
 A Pongal puzzle game: join every line of a kolam into one unbroken loop before sunrise.
 
-**Play:** `https://<your-username>.github.io/kolam-loop/`
+**Play:** file:///C:/Users/klpra/Downloads/Kolam%20Loop_%20a%20Pongal%20puzzle.html
 
 ## Objective
 Turn a traditional art into a calm, logical puzzle that anyone can learn in one tap.
