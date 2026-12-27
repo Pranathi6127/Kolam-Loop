@@ -87,11 +87,6 @@ To change levels, edit `tools/build-levels.js`, then run `npm run levels`. The b
 
 **Deployment:** in GitHub, Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
 
-## Screenshots
-| Start | Solved | Mirrored with wet floor |
-|---|---|---|
-| ![Start](docs/start.png) | ![Solved](docs/solved.png) | ![Mirrored level](docs/mirror.png) |
-
 ## Credits and references
 - Fonts: [Kavivanar](https://fonts.google.com/specimen/Kavivanar) and [Mukta Malar](https://fonts.google.com/specimen/Mukta+Malar), Google Fonts (SIL OFL).
 - Background: [Kolam](https://en.wikipedia.org/wiki/Kolam), [Pongal](https://en.wikipedia.org/wiki/Pongal_(festival)) and [mirror curves](https://en.wikipedia.org/wiki/Mirror_curve).
