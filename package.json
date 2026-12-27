@@ -1,0 +1,2 @@
+{ "name": "kolam-loop", "version": "1.0.0", "type": "module",
+  "scripts": { "start": "npx serve .", "levels": "node tools/build-levels.js" } }

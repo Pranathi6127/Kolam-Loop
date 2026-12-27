@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kolam Loop: a Pongal puzzle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kavivanar&family=Mukta+Malar:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <main>
+    <h1>Kolam Loop</h1>
+    <p>Draw the Pongal kolam as one unbroken line before sunrise.</p>
+    <nav id="menu" aria-label="Levels"></nav>
+    <h2 id="name"></h2>
+    <p id="hint"></p>
+    <svg id="board" aria-label="Kolam board"></svg>
+    <p id="status" aria-live="polite"></p>
+    <p id="result" aria-live="polite"></p>
+    <div>
+      <button id="next" hidden>Next kolam</button>
+      <button id="undo">Undo</button>
+      <button id="reset">Clear</button>
+      <button id="sound">Sound on</button>
+    </div>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
