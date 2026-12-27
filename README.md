@@ -2,7 +2,7 @@
 
 A Pongal puzzle game: join every line of a kolam into one unbroken loop before sunrise.
 
-**Play:** https://pranathi6127.github.io/kolam-loop/
+**Play:** file:///C:/Users/klpra/Downloads/Kolam%20Loop_%20a%20Pongal%20puzzle.html
 
 ![A level at the start, with separate coloured loops](docs/start.png)
 
